@@ -1,80 +1,259 @@
-/* A simple css reset */
-body,
-html {
+/* RESET */
+*{
     margin: 0;
     padding: 0;
-    height: 100%;
-    /* The Font Family- Really important!! */
-    font-family: Arial, sans-serif;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* reset for images to ensure they ar 100% of the parent container width */
-img {
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: #050505;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* IMAGES */
+img{
     width: 100%;
+    display: block;
 }
 
-/* The hero section styling- use your OWN Hero Image URL here */
-.hero {
-    background-image: url('images/techquitybanner-1130x160.png');
-    height: 25vh;
+/* HERO SECTION */
+.hero{
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+    url('images/banner image.png');
+
+    height: 100vh;
     background-size: cover;
     background-position: center;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    color: white;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* GLOWING HERO EFFECT */
+.hero::before{
+    content: '';
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: cyan;
+
+    filter: blur(180px);
+
+    opacity: 0.25;
+
+    animation: floatGlow 5s infinite alternate;
+}
+
+@keyframes floatGlow{
+
+    from{
+        transform: translateY(-20px);
+    }
+
+    to{
+        transform: translateY(20px);
+    }
+
+}
+
+/* HERO TEXT */
+.hero-text{
+    position: relative;
+    z-index: 2;
+
+    font-size: 6rem;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 8px;
+
+    background: linear-gradient(90deg, #00f7ff, #8a2be2, #ff00cc);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+    0 0 10px rgba(0,255,255,0.8),
+    0 0 20px rgba(138,43,226,0.8),
+    0 0 40px rgba(255,0,204,0.6);
+
     text-align: center;
+
+    animation:
+    textFloat 4s ease-in-out infinite,
+    textGlow 2s infinite alternate;
+}
+
+/* FLOATING TEXT EFFECT */
+@keyframes textFloat{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-15px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+
+}
+
+/* GLOW PULSE EFFECT */
+@keyframes textGlow{
+
+    from{
+        text-shadow:
+        0 0 10px rgba(0,255,255,0.8),
+        0 0 20px rgba(138,43,226,0.8),
+        0 0 40px rgba(255,0,204,0.6);
+    }
+
+    to{
+        text-shadow:
+        0 0 20px rgba(0,255,255,1),
+        0 0 40px rgba(138,43,226,1),
+        0 0 80px rgba(255,0,204,0.9);
+    }
+
+}
+
+/* SECTION TITLES */
+.topic-title{
+    text-align: center;
+
+    padding: 2rem;
+
+    margin-top: 4rem;
+}
+
+.topic-title h1{
+    font-size: 4rem;
+
+    text-transform: uppercase;
+
+    background: linear-gradient(90deg, #00f7ff, #ff00cc);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* GRID LAYOUT */
+.topic-content{
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 2rem;
+
+    width: 85%;
+
+    margin: 4rem auto;
+}
+
+/* PROJECT CARDS */
+.topic-card{
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border 0.4s ease;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+
     position: relative;
 }
 
-/* BIG text styling for the hero section text */
-.hero-text {
-    font-size: 4em;
-    font-weight: bold;
+/* CARD GLOW ON HOVER */
+.topic-card:hover{
+
+    transform: translateY(-10px) scale(1.03);
+
+    border: 1px solid rgba(0,255,255,0.8);
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,0.7),
+    0 0 30px rgba(0,255,255,0.6),
+    0 0 60px rgba(138,43,226,0.5),
+    0 0 90px rgba(255,0,204,0.4);
 }
 
-/* nice big font on a banner style background */
-.topic-title{
-    color: white;
-    font-size: 2em;
-    padding: 0.1em 3em;
-    background-color: rgb(71, 71, 71);
+/* CARD IMAGES */
+.topic-card img{
+    height: 280px;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
 }
 
-/* Three column grid with a nice big gap */
-.topic-content{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6em;
-    /* bring the whole section in off the sides of the page */
-    width: 70%;
-    /* top margin of 3em and center right/left */
-    margin: 3em auto;
+/* IMAGE ZOOM */
+.topic-card:hover img{
+    transform: scale(1.05);
 }
 
-/* Styling for the individual topic cards rounded edges background color and a drop shadow */
-.topic-card{
-    background-color: rgb(71, 71, 71);
-    color: white;
-    padding: 1em;
-    border-radius: 0.5em;
-    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
-}
-
-/* Styling for the topic card titles */
+/* CARD TEXT */
 .topic-card-text{
-    font-size: 1.5em;
-    margin-bottom: 0.5em;
-    /* center align text */
+    font-size: 1.5rem;
+
+    font-weight: bold;
+
     text-align: center;
+
+    padding: 1.5rem;
+
+    color: white;
 }
 
-
-/* Styling for a footer section to take a bit of spcae at the bottom of the page */
+/* FOOTER */
 .footer{
-    background-color: rgb(71, 71, 71);
-    color: white;
-    text-align: right;
-    padding: 3em 3em;
+    background: #0a0a0a;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    color: #888;
+
+    text-align: center;
+
+    padding: 2rem;
+
+    margin-top: 5rem;
+}
+
+/* MOBILE */
+@media(max-width: 768px){
+
+    .hero-text{
+        font-size: 3rem;
+        letter-spacing: 4px;
+    }
+
+    .topic-title h1{
+        font-size: 2.5rem;
+    }
+
 }
